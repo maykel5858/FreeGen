@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreeGen AI helps you create engaging social media content with artificial intelligence.">
+  <meta name="theme-color" content="#0b0b18">
+  <title>FreeGen AI | AI Content Studio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0b18;
+      color: #ffffff;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #25243c;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 24, 0.96);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      color: #a78bfa;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 14px;
+      color: #d0cde0;
+    }
+
+    .nav-links a:hover {
+      color: #a78bfa;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: white;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 110px 15px 100px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 17px;
+      border: 1px solid #51418b;
+      border-radius: 30px;
+      color: #c4b5fd;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: #aaa8bd;
+      font-size: 18px;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #aaa8bd;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #151528;
+      border: 1px solid #292842;
+      border-radius: 15px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      color: #c4b5fd;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aaa8bd;
+      font-size: 15px;
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .platforms {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .platform {
+      background: #19182e;
+      border: 1px solid #393451;
+      border-radius: 10px;
+      padding: 13px 23px;
+      color: #d7d3e8;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .price-card {
+      background: #151528;
+      border: 1px solid #34304f;
+      border-radius: 16px;
+      padding: 35px;
+    }
+
+    .price-card.featured {
+      border: 2px solid #8b5cf6;
+    }
+
+    .price {
+      font-size: 35px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 25px 0;
+      color: #c5c2d4;
+    }
+
+    .price-card li {
+      margin-bottom: 12px;
+    }
+
+    .price-card li::before {
+      content: "✓ ";
+      color: #a78bfa;
+    }
+
+    .notice {
+      text-align: center;
+      color: #aaa8bd;
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    .contact-box {
+      text-align: center;
+      background: #151528;
+      border: 1px solid #34304f;
+      border-radius: 16px;
+      padding: 45px 20px;
+    }
+
+    footer {
+      border-top: 1px solid #292842;
+      padding: 30px 0;
+      text-align: center;
+      color: #89869e;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #c4b5fd;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 650px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid,
+      .pricing {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 80px 10px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">FreeGen AI</a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a href="#features" class="button">Explore FreeGen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">AI-Powered Content Creation</div>
+
+      <h1>
+        Create Better Content<br>
+        <span class="gradient">With FreeGen AI</span>
+      </h1>
+
+      <p>
+        Turn your ideas into engaging social media content.
+        Create captions, posts, advertisements and video scripts
+        with the power of artificial intelligence.
+      </p>
+
+      <a href="#features" class="button">Discover Our Features</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Powerful Features</h2>
+
+      <p class="section-description">
+        Everything you need to create and manage your social media content.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="icon">✨</div>
+          <h3>AI Content Generator</h3>
+          <p>
+            Generate creative and engaging content
+            based on your topics and preferences.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">✍️</div>
+          <h3>Multiple Content Types</h3>
+          <p>
+            Create captions, social media posts,
+            advertising copy and video scripts.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Custom Writing Tones</h3>
+          <p>
+            Choose professional, friendly, creative
+            or educational writing styles.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📁</div>
+          <h3>Saved Content</h3>
+          <p>
+            Save, organize, edit and manage
+            your generated content in one place.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="container">
+      <h2 class="section-title">Supported Platforms</h2>
+
+      <p class="section-description">
+        Create content for your favorite social media platforms.
+      </p>
+
+      <div class="platforms">
+        <div class="platform">Instagram</div>
+        <div class="platform">TikTok</div>
+        <div class="platform">YouTube</div>
+        <div class="platform">LinkedIn</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple Plans</h2>
+
+      <p class="section-description">
+        Choose the plan that matches your content creation needs.
+      </p>
+
+      <div class="pricing">
+
+        <div class="price-card">
+          <h3>Free Plan</h3>
+          <div class="price">$0</div>
+
+          <ul>
+            <li>15 generations per day</li>
+            <li>Multiple content types</li>
+            <li>Social media platforms</li>
+            <li>Save and manage content</li>
+          </ul>
+
+          <a href="#contact" class="button">Get Started</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Pro Plan</h3>
+          <div class="price">Coming Soon</div>
+
+          <ul>
+            <li>500 generations per day</li>
+            <li>All content generation features</li>
+            <li>Multiple writing tones</li>
+            <li>Save and manage content</li>
+          </ul>
+
+          <a href="#contact" class="button">Learn More</a>
+        </div>
+
+      </div>
+
+      <p class="notice">
+        Pro subscription pricing and payment options will be announced soon.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2 class="section-title">Contact FreeGen</h2>
+
+        <p class="section-description">
+          Have questions or need assistance?
+          We are working to provide a better experience for our users.
+        </p>
+
+        <p style="color:#c4b5fd;">
+          FreeGen AI — AI Content Studio
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 FreeGen AI. All rights reserved.</p>
+    <p style="margin-top:10px;">
+      AI Content Studio
+    </p>
+  </div>
+</footer>
+
+</body>
+  </html>
